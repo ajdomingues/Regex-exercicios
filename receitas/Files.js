@@ -1,15 +1,14 @@
 const fs = require('fs')
 
 const read = nomeArquivo =>
-    fs.readFileSync(`${_dirname}/originais/${nomeArquivo}`, { encoding: 'utf8' })
-
+    fs.readFileSync(`${__dirname}/originais/${nomeArquivo}`, { encoding: 'utf8' })
 
 const write = (nomeArquivo, conteudo) => {
-    const dirname = `${_dirname}/alterados`
+    const dirname = `${__dirname}/alterados`
     if (!fs.existsSync(dirname)) {
         fs.mkdirSync(dirname)
     }
-    fs.writeFileSync(`${dirname}/${nomeArquivo}`, conteudo, { encoding: 'utf-8' })
+    fs.writeFileSync(`${dirname}/${nomeArquivo}`, conteudo, { encoding: 'utf8' })
 }
 
-module.exports={read, write}
+module.exports = { read, write }
